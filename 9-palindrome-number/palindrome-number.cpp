@@ -1,20 +1,18 @@
 class Solution {
 public:
     bool isPalindrome(int x) {
+        long long rev = 0;
+        long long compare = x;
 
-        long long revNum = 0;
-        long long dup= x;
-
-        while(x>0){
-            long long ld = x % 10;
-            revNum = (revNum * 10) + ld;
-            x= x/10;           
+        while(compare > 0){
+            long long temp = compare % 10;
+            rev = (rev * 10) + temp;
+            compare = compare / 10;
         }
 
-        if(revNum == dup)
+        if (x == rev)
             return true;
         else 
             return false;
-        
     }
 };
